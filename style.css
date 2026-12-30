@@ -1,14 +1,17 @@
+
 * {
     box-sizing: border-box;
 }
 
 body {
+
     margin: 0;
     padding: 0;
 
     background: black;
 
     display: flex;
+
     justify-content: center;
     align-items: center;
 
@@ -16,30 +19,40 @@ body {
     min-height: 100dvh;
 
     overflow: hidden;
+
+    overscroll-behavior: none;
+
 }
+
 
 /* KHUNG GAME */
 
 #gameContainer {
+
     position: relative;
 
-    width: min(800px, 100vw);
+    width: min(800px, 100vw, 133.333dvh);
 
     aspect-ratio: 4 / 3;
 
     flex-shrink: 0;
+
 }
+
 
 /* CANVAS */
 
 canvas {
+
     width: 100%;
     height: 100%;
 
     display: block;
+
 }
 
-/* NÚT ĐIỀU KHIỂN */
+
+/* NÚT ĐIỀU KHIỂN PC */
 
 #leftBtn,
 #rightBtn {
@@ -54,7 +67,7 @@ canvas {
     border: none;
     border-radius: 50%;
 
-    background: rgba(255,255,255,0.22);
+    background: rgba(255, 255, 255, 0.22);
 
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
@@ -73,27 +86,90 @@ canvas {
 
     cursor: pointer;
 
-    transition: transform 0.1s,
-                background 0.1s;
+    transition:
+        transform 0.1s,
+        background 0.1s;
+
 }
+
 
 /* NÚT TRÁI */
 
 #leftBtn {
+
     left: 20px;
+
 }
+
 
 /* NÚT PHẢI */
 
 #rightBtn {
+
     right: 20px;
+
 }
+
 
 /* HIỆU ỨNG KHI BẤM */
 
 #leftBtn:active,
 #rightBtn:active {
+
     transform: scale(0.9);
 
-    background: rgba(255,255,255,0.45);
+    background: rgba(255, 255, 255, 0.45);
+
+}
+
+
+/* ==============================
+   CHỈ ÁP DỤNG CHO THIẾT BỊ CẢM ỨNG
+============================== */
+
+@media (hover: none) and (pointer: coarse) {
+
+    #gameContainer {
+
+        width: min(
+            800px,
+            100vw,
+            calc((100dvh - 96px) * 1.333333)
+        );
+
+        margin-bottom: 84px;
+
+    }
+
+    #leftBtn,
+    #rightBtn {
+
+        bottom: -76px;
+
+        width: 60px;
+        height: 60px;
+
+        font-size: 25px;
+
+        background: rgba(255, 255, 255, 0.15);
+
+        border: 1px solid rgba(255, 255, 255, 0.3);
+
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+
+    }
+
+    #leftBtn {
+
+        left: 20px;
+
+    }
+
+    #rightBtn {
+
+        right: 20px;
+
+    }
+
 }
